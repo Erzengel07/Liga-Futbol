@@ -1,0 +1,23 @@
+# Compilados de Java
+*.class
+out/
+bin/
+build/
+target/
+
+# Archivos de entornos de desarrollo
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Logs y temporales
+*.log
+*.tmp
+*.bak
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

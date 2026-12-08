@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liga de Fútbol de Bolívar - Diagrama UML</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 20px;
+      background-color: #eef2f7;
+      color: #0f172a;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .canvas-container {
+      max-width: 1760px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      padding: 16px;
+      overflow-x: auto;
+    }
+    .diagram-title {
+      margin: 0 0 12px 4px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 1200px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <h1 class="diagram-title">Liga de Fútbol de Bolívar — Diagrama de Clases UML</h1>
+    <svg viewBox="0 0 1750 1230" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="marker-inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto">
+          <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#334155" stroke-width="1.5" />
+        </marker>
+        <marker id="marker-comp" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+          <polygon points="1,6 8,1 15,6 8,11" fill="#334155" stroke="#334155" stroke-width="1.2" />
+        </marker>
+        <marker id="marker-agg" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+          <polygon points="1,6 8,1 15,6 8,11" fill="#ffffff" stroke="#334155" stroke-width="1.3" />
+        </marker>
+        <marker id="marker-dep" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+          <polyline points="2,1 11,6 2,11" fill="none" stroke="#64748b" stroke-width="1.5" />
+        </marker>
+      </defs>
+
+      <!-- Relaciones -->
+    <polyline points="290,120 390,120" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+    <rect x="302.5" y="98" width="75" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="340" y="110" text-anchor="middle" font-size="11"  fill="#334155">administra</text>
+    <rect x="296.75" y="124" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="305" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="366.75" y="124" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="375" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <polyline points="165,198 165,260" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+    <rect x="170.25" y="219" width="29.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="185" y="231" text-anchor="middle" font-size="11"  fill="#334155">usa</text>
+    <rect x="143.75" y="202" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="152" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="143.75" y="238" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="152" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <polyline points="290,325 340,325 340,210 390,210" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#marker-dep)" />
+    <rect x="309" y="258" width="62" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="340" y="270" text-anchor="middle" font-size="11"  fill="#334155">persiste</text>
+    <polyline points="770,130 960,130" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#marker-comp)" />
+    <rect x="834" y="108" width="62" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="865" y="120" text-anchor="middle" font-size="11"  fill="#334155">registra</text>
+    <rect x="783.75" y="135" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="792" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="920" y="135" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="938" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0..*</text>
+    <polyline points="580,314 580,360" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#marker-comp)" />
+    <rect x="587" y="328" width="62" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="618" y="340" text-anchor="middle" font-size="11"  fill="#334155">contiene</text>
+    <rect x="553.75" y="318" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="562" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="540" y="340" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="558" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1..*</text>
+    <polyline points="365,660 365,625 500,625 500,594" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-inherit)" />
+    <polyline points="740,675 740,630 660,630 660,594" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#marker-inherit)" />
+    <polyline points="365,868 365,920" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#marker-comp)" />
+    <rect x="371" y="884" width="62" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="402" y="896" text-anchor="middle" font-size="11"  fill="#334155">organiza</text>
+    <rect x="339.75" y="872" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="348" y="884" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="341.75" y="900" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="350" y="912" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">8</text>
+    <polyline points="530,1020 610,1020" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#marker-comp)" />
+    <rect x="548.75" y="997" width="42.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="570" y="1009" text-anchor="middle" font-size="11"  fill="#334155">tabla</text>
+    <rect x="541.75" y="1025" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="550" y="1037" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="574" y="1025" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="592" y="1037" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0..*</text>
+    <polyline points="200,1020 110,1020 110,610 910,610 910,190 960,190" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#marker-agg)" />
+    <rect x="123.5" y="590" width="49" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="148" y="602" text-anchor="middle" font-size="11"  fill="#334155">agrupa</text>
+    <rect x="171.75" y="996" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="180" y="1008" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="922" y="195" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="940" y="207" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0..*</text>
+    <polyline points="930,960 945,960 945,315 1030,315 1030,232" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+    <rect x="937.75" y="293" width="94.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="985" y="305" text-anchor="middle" font-size="11"  fill="#334155">corresponde a</text>
+    <rect x="927" y="935" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="945" y="947" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0..*</text>
+    <rect x="1007.75" y="238" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1016" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <polyline points="760,470 960,470" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#marker-comp)" />
+    <rect x="832.25" y="448" width="55.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="860" y="460" text-anchor="middle" font-size="11"  fill="#334155">incluye</text>
+    <rect x="773.75" y="475" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="782" y="487" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="922" y="475" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="940" y="487" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0..*</text>
+    <polyline points="1115,360 1115,232" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+    <rect x="1121" y="286" width="62" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1152" y="298" text-anchor="middle" font-size="11"  fill="#334155">disputan</text>
+    <rect x="1077" y="335" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1095" y="347" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0..*</text>
+    <rect x="1093.75" y="238" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1102" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">2</text>
+    <polyline points="1270,505 1360,505" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#marker-comp)" />
+    <rect x="1284" y="482" width="62" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1315" y="494" text-anchor="middle" font-size="11"  fill="#334155">registra</text>
+    <rect x="1283.75" y="510" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1292" y="522" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="1324" y="510" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1342" y="522" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0..*</text>
+    <polyline points="1535,420 1535,348" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+    <rect x="1539.25" y="374" width="81.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1580" y="386" text-anchor="middle" font-size="11"  fill="#334155">pertenece a</text>
+    <rect x="1497" y="395" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1515" y="407" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0..*</text>
+    <rect x="1513.75" y="354" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1522" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <polyline points="1240,140 1330,140" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#marker-agg)" />
+    <rect x="1257.25" y="118" width="55.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1285" y="130" text-anchor="middle" font-size="11"  fill="#334155">convoca</text>
+    <rect x="1251.75" y="144" width="16.5" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1260" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1</text>
+    <rect x="1292" y="144" width="36" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+    <text x="1310" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0..*</text>
+    <polyline points="1670,348 1670,650 1530,650 1530,690" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#marker-dep)" />
+    <polyline points="925,790 1030,790" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#marker-dep)" />
+
+      <!-- Clases y Enumeraciones -->
+    <!-- VentanaPrincipal -->
+    <g id="cls_ventana">
+      <rect x="40" y="40" width="250" height="159" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" />
+      <path d="M 40 82 L 40 46 Q 40 40 46 40 L 284 40 Q 290 40 290 46 L 290 82 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+      <text x="165" y="55" text-anchor="middle" font-size="11" fill="#475569">&lt;&lt;UI / Swing&gt;&gt;</text>
+      <text x="165" y="73" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">VentanaPrincipal</text>
+      <text x="50" y="98" font-size="11.5" fill="#1e293b">- torneo: Torneo</text>
+      <text x="50" y="119" font-size="11.5" fill="#1e293b">- gestorArchivos: GestorArchivos</text>
+      <line x1="40" y1="130" x2="290" y2="130" stroke="#dc2626" stroke-width="1" />
+      <text x="50" y="147" font-size="11.5"  fill="#1e293b">+ VentanaPrincipal()</text>
+      <text x="50" y="168" font-size="11.5"  fill="#1e293b">+ iniciar(): void</text>
+      <text x="50" y="189" font-size="11.5"  fill="#1e293b">+ actualizarVistas(): void</text>
+    </g>
+    <!-- GestorArchivos -->
+    <g id="cls_gestor">
+      <rect x="40" y="260" width="250" height="138" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" />
+      <path d="M 40 302 L 40 266 Q 40 260 46 260 L 284 260 Q 290 260 290 266 L 290 302 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+      <text x="165" y="275" text-anchor="middle" font-size="11" fill="#475569">&lt;&lt;Persistencia&gt;&gt;</text>
+      <text x="165" y="293" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">GestorArchivos</text>
+      <text x="50" y="318" font-size="11.5" fill="#1e293b">- rutaArchivo: String</text>
+      <line x1="40" y1="329" x2="290" y2="329" stroke="#dc2626" stroke-width="1" />
+      <text x="50" y="346" font-size="11.5"  fill="#1e293b">+ GestorArchivos(ruta: String)</text>
+      <text x="50" y="367" font-size="11.5"  fill="#1e293b">+ guardarTorneo(t: Torneo): void</text>
+      <text x="50" y="388" font-size="11.5"  fill="#1e293b">+ cargarTorneo(): Torneo</text>
+    </g>
+    <!-- Torneo -->
+    <g id="cls_torneo">
+      <rect x="390" y="40" width="380" height="273" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+      <path d="M 390 70 L 390 46 Q 390 40 396 40 L 764 40 Q 770 40 770 46 L 770 70 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+      <text x="580" y="60" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">Torneo</text>
+      <text x="400" y="86" font-size="11.5" fill="#1e293b">- nombre: String</text>
+      <text x="400" y="107" font-size="11.5" fill="#1e293b">- equiposRegistrados: List&lt;Equipo&gt;</text>
+      <text x="400" y="128" font-size="11.5" fill="#1e293b">- fases: List&lt;Fase&gt;</text>
+      <text x="400" y="149" font-size="11.5" fill="#1e293b">- campeon: Equipo</text>
+      <line x1="390" y1="160" x2="770" y2="160" stroke="#2563eb" stroke-width="1" />
+      <text x="400" y="177" font-size="11.5"  fill="#1e293b">+ Torneo(nombre: String)</text>
+      <text x="400" y="198" font-size="11.5"  fill="#1e293b">+ registrarEquipo(e: Equipo): void</text>
+      <text x="400" y="219" font-size="11.5"  fill="#1e293b">+ agregarFase(f: Fase): void</text>
+      <text x="400" y="240" font-size="11.5"  fill="#1e293b">+ obtenerGoleador(): Jugador</text>
+      <text x="400" y="261" font-size="11.5"  fill="#1e293b">+ obtenerMejorDiferenciaGol(): Equipo</text>
+      <text x="400" y="282" font-size="11.5"  fill="#1e293b">+ consultarHistorial(e1: Equipo, e2: Equipo): List&lt;Partido&gt;</text>
+      <text x="400" y="303" font-size="11.5"  fill="#1e293b">+ obtenerEstadisticasJugadorPorFase(j: Jugador, f: Fase): Actuacion</text>
+    </g>
+    <!-- Fase -->
+    <g id="cls_fase">
+      <rect x="400" y="360" width="360" height="231" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+      <path d="M 400 390 L 400 366 Q 400 360 406 360 L 754 360 Q 760 360 760 366 L 760 390 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+      <text x="580" y="380" text-anchor="middle" font-size="13.5" font-weight="700" font-style="italic" fill="#0f172a">Fase</text>
+      <text x="410" y="406" font-size="11.5" fill="#1e293b"># nombre: String</text>
+      <text x="410" y="427" font-size="11.5" fill="#1e293b"># partidos: List&lt;Partido&gt;</text>
+      <text x="410" y="448" font-size="11.5" fill="#1e293b"># equiposParticipantes: List&lt;Equipo&gt;</text>
+      <text x="410" y="469" font-size="11.5" fill="#1e293b"># equiposClasificados: List&lt;Equipo&gt;</text>
+      <line x1="400" y1="480" x2="760" y2="480" stroke="#2563eb" stroke-width="1" />
+      <text x="410" y="497" font-size="11.5"  fill="#1e293b">+ Fase(nombre: String)</text>
+      <text x="410" y="518" font-size="11.5" font-style="italic" fill="#1e293b">+ registrarResultado(p: Partido, gl: int, gv: int): void</text>
+      <text x="410" y="539" font-size="11.5" font-style="italic" fill="#1e293b">+ definirClasificados(): List&lt;Equipo&gt;</text>
+      <text x="410" y="560" font-size="11.5"  fill="#1e293b">+ obtenerEstadisticasJugador(j: Jugador): Actuacion</text>
+      <text x="410" y="581" font-size="11.5"  fill="#1e293b">+ getPartidos(): List&lt;Partido&gt;</text>
+    </g>
+    <!-- FaseGrupos -->
+    <g id="cls_fase_grupos">
+      <rect x="200" y="660" width="330" height="189" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+      <path d="M 200 690 L 200 666 Q 200 660 206 660 L 524 660 Q 530 660 530 666 L 530 690 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+      <text x="365" y="680" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">FaseGrupos</text>
+      <text x="210" y="706" font-size="11.5" fill="#1e293b">- grupos: List&lt;Grupo&gt;</text>
+      <line x1="200" y1="717" x2="530" y2="717" stroke="#2563eb" stroke-width="1" />
+      <text x="210" y="734" font-size="11.5"  fill="#1e293b">+ FaseGrupos(nombre: String)</text>
+      <text x="210" y="755" font-size="11.5"  fill="#1e293b">+ agregarGrupo(g: Grupo): void</text>
+      <text x="210" y="776" font-size="11.5"  fill="#1e293b">+ generarFixture(): void</text>
+      <text x="210" y="797" font-size="11.5"  fill="#1e293b">+ registrarResultado(p: Partido, gl: int, gv: int): void</text>
+      <text x="210" y="818" font-size="11.5"  fill="#1e293b">+ definirClasificados(): List&lt;Equipo&gt;</text>
+      <text x="210" y="839" font-size="11.5"  fill="#1e293b">+ getGrupos(): List&lt;Grupo&gt;</text>
+    </g>
+    <!-- FaseEliminatoria -->
+    <g id="cls_fase_elim">
+      <rect x="555" y="675" width="370" height="189" rx="-29" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+      <path d="M 555 705 L 555 681 Q 555 675 561 675 L 919 675 Q 925 675 925 681 L 925 705 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+      <text x="740" y="695" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">FaseEliminatoria</text>
+      <text x="565" y="721" font-size="11.5" fill="#1e293b">- ronda: RondaEliminatoria</text>
+      <text x="565" y="742" font-size="11.5" fill="#1e293b">- ganador: Equipo</text>
+      <line x1="555" y1="753" x2="925" y2="753" stroke="#2563eb" stroke-width="1" />
+      <text x="565" y="770" font-size="11.5"  fill="#1e293b">+ FaseEliminatoria(ronda: RondaEliminatoria)</text>
+      <text x="565" y="791" font-size="11.5"  fill="#1e293b">+ generarLlaves(equipos: List&lt;Equipo&gt;): void</text>
+      <text x="565" y="812" font-size="11.5"  fill="#1e293b">+ registrarResultado(p: Partido, gl: int, gv: int): void</text>
+      <text x="565" y="833" font-size="11.5"  fill="#1e293b">+ resolverEmpatePenaltis(p: Partido, pl: int, pv: int): Equipo</text>
+      <text x="565" y="854" font-size="11.5"  fill="#1e293b">+ definirClasificados(): List&lt;Equipo&gt;</text>
+    </g>
+    <!-- Grupo -->
+    <g id="cls_grupo">
+      <rect x="200" y="920" width="330" height="210" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6" />
+      <path d="M 200 950 L 200 926 Q 200 920 206 920 L 524 920 Q 530 920 530 926 L 530 950 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6" />
+      <text x="365" y="940" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">Grupo</text>
+      <text x="210" y="966" font-size="11.5" fill="#1e293b">- nombre: String</text>
+      <text x="210" y="987" font-size="11.5" fill="#1e293b">- equipos: List&lt;Equipo&gt;</text>
+      <text x="210" y="1008" font-size="11.5" fill="#1e293b">- tablaPosiciones: List&lt;RegistroPosicion&gt;</text>
+      <line x1="200" y1="1019" x2="530" y2="1019" stroke="#16a34a" stroke-width="1" />
+      <text x="210" y="1036" font-size="11.5"  fill="#1e293b">+ Grupo(nombre: String)</text>
+      <text x="210" y="1057" font-size="11.5"  fill="#1e293b">+ agregarEquipo(e: Equipo): void</text>
+      <text x="210" y="1078" font-size="11.5"  fill="#1e293b">+ actualizarTabla(partido: Partido): void</text>
+      <text x="210" y="1099" font-size="11.5"  fill="#1e293b">+ ordenarTabla(): List&lt;RegistroPosicion&gt;</text>
+      <text x="210" y="1120" font-size="11.5"  fill="#1e293b">+ obtenerClasificados(): List&lt;Equipo&gt;</text>
+    </g>
+    <!-- RegistroPosicion -->
+    <g id="cls_registro">
+      <rect x="610" y="900" width="320" height="315" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6" />
+      <path d="M 610 930 L 610 906 Q 610 900 616 900 L 924 900 Q 930 900 930 906 L 930 930 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6" />
+      <text x="770" y="920" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">RegistroPosicion</text>
+      <text x="620" y="946" font-size="11.5" fill="#1e293b">- equipo: Equipo</text>
+      <text x="620" y="967" font-size="11.5" fill="#1e293b">- puntos: int</text>
+      <text x="620" y="988" font-size="11.5" fill="#1e293b">- partidosJugados: int</text>
+      <text x="620" y="1009" font-size="11.5" fill="#1e293b">- victorias: int</text>
+      <text x="620" y="1030" font-size="11.5" fill="#1e293b">- empates: int</text>
+      <text x="620" y="1051" font-size="11.5" fill="#1e293b">- derrotas: int</text>
+      <text x="620" y="1072" font-size="11.5" fill="#1e293b">- golesFavor: int</text>
+      <text x="620" y="1093" font-size="11.5" fill="#1e293b">- golesContra: int</text>
+      <text x="620" y="1114" font-size="11.5" fill="#1e293b">- diferenciaGol: int</text>
+      <line x1="610" y1="1125" x2="930" y2="1125" stroke="#16a34a" stroke-width="1" />
+      <text x="620" y="1142" font-size="11.5"  fill="#1e293b">+ RegistroPosicion(equipo: Equipo)</text>
+      <text x="620" y="1163" font-size="11.5"  fill="#1e293b">+ registrarResultado(gf: int, gc: int): void</text>
+      <text x="620" y="1184" font-size="11.5"  fill="#1e293b">+ getPuntos(): int</text>
+      <text x="620" y="1205" font-size="11.5"  fill="#1e293b">+ getDiferenciaGol(): int</text>
+    </g>
+    <!-- Equipo -->
+    <g id="cls_equipo">
+      <rect x="960" y="40" width="280" height="189" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.6" />
+      <path d="M 960 70 L 960 46 Q 960 40 966 40 L 1234 40 Q 1240 40 1240 46 L 1240 70 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+      <text x="1100" y="60" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">Equipo</text>
+      <text x="970" y="86" font-size="11.5" fill="#1e293b">- nombre: String</text>
+      <text x="970" y="107" font-size="11.5" fill="#1e293b">- jugadores: List&lt;Jugador&gt;</text>
+      <line x1="960" y1="118" x2="1240" y2="118" stroke="#d97706" stroke-width="1" />
+      <text x="970" y="135" font-size="11.5"  fill="#1e293b">+ Equipo(nombre: String)</text>
+      <text x="970" y="156" font-size="11.5"  fill="#1e293b">+ agregarJugador(j: Jugador): void</text>
+      <text x="970" y="177" font-size="11.5"  fill="#1e293b">+ buscarJugador(cedula: String): Jugador</text>
+      <text x="970" y="198" font-size="11.5"  fill="#1e293b">+ getNombre(): String</text>
+      <text x="970" y="219" font-size="11.5"  fill="#1e293b">+ getJugadores(): List&lt;Jugador&gt;</text>
+    </g>
+    <!-- Jugador -->
+    <g id="cls_jugador">
+      <rect x="1330" y="40" width="380" height="294" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.6" />
+      <path d="M 1330 70 L 1330 46 Q 1330 40 1336 40 L 1704 40 Q 1710 40 1710 46 L 1710 70 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+      <text x="1520" y="60" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">Jugador</text>
+      <text x="1340" y="86" font-size="11.5" fill="#1e293b">- nombre: String</text>
+      <text x="1340" y="107" font-size="11.5" fill="#1e293b">- cedula: String</text>
+      <text x="1340" y="128" font-size="11.5" fill="#1e293b">- fechaNacimiento: LocalDate</text>
+      <text x="1340" y="149" font-size="11.5" fill="#1e293b">- posicion: Posicion</text>
+      <text x="1340" y="170" font-size="11.5" fill="#1e293b">- numeroCamiseta: int</text>
+      <text x="1340" y="191" font-size="11.5" fill="#1e293b">- golesTotales: int</text>
+      <text x="1340" y="212" font-size="11.5" fill="#1e293b">- asistenciasTotales: int</text>
+      <text x="1340" y="233" font-size="11.5" fill="#1e293b">- amarillasTotales: int</text>
+      <text x="1340" y="254" font-size="11.5" fill="#1e293b">- rojasTotales: int</text>
+      <line x1="1330" y1="265" x2="1710" y2="265" stroke="#d97706" stroke-width="1" />
+      <text x="1340" y="282" font-size="11.5"  fill="#1e293b">+ Jugador(nom: String, ced: String, fn: LocalDate, pos: Posicion, num: int)</text>
+      <text x="1340" y="303" font-size="11.5"  fill="#1e293b">+ acumularActuacion(a: Actuacion): void</text>
+      <text x="1340" y="324" font-size="11.5"  fill="#1e293b">+ toString(): String</text>
+    </g>
+    <!-- Partido -->
+    <g id="cls_partido">
+      <rect x="960" y="360" width="310" height="336" rx="6" fill="#ffffff" stroke="#9333ea" stroke-width="1.6" />
+      <path d="M 960 390 L 960 366 Q 960 360 966 360 L 1264 360 Q 1270 360 1270 366 L 1270 390 Z" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6" />
+      <text x="1115" y="380" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">Partido</text>
+      <text x="970" y="406" font-size="11.5" fill="#1e293b">- equipoLocal: Equipo</text>
+      <text x="970" y="427" font-size="11.5" fill="#1e293b">- equipoVisitante: Equipo</text>
+      <text x="970" y="448" font-size="11.5" fill="#1e293b">- golLocal: int</text>
+      <text x="970" y="469" font-size="11.5" fill="#1e293b">- golVisitante: int</text>
+      <text x="970" y="490" font-size="11.5" fill="#1e293b">- penaltisLocal: int</text>
+      <text x="970" y="511" font-size="11.5" fill="#1e293b">- penaltisVisitante: int</text>
+      <text x="970" y="532" font-size="11.5" fill="#1e293b">- jugado: boolean</text>
+      <text x="970" y="553" font-size="11.5" fill="#1e293b">- actuaciones: List&lt;Actuacion&gt;</text>
+      <line x1="960" y1="564" x2="1270" y2="564" stroke="#9333ea" stroke-width="1" />
+      <text x="970" y="581" font-size="11.5"  fill="#1e293b">+ Partido(local: Equipo, visitante: Equipo)</text>
+      <text x="970" y="602" font-size="11.5"  fill="#1e293b">+ registrarMarcador(gl: int, gv: int): void</text>
+      <text x="970" y="623" font-size="11.5"  fill="#1e293b">+ registrarPenaltis(pl: int, pv: int): void</text>
+      <text x="970" y="644" font-size="11.5"  fill="#1e293b">+ agregarActuacion(a: Actuacion): void</text>
+      <text x="970" y="665" font-size="11.5"  fill="#1e293b">+ obtenerGanador(): Equipo</text>
+      <text x="970" y="686" font-size="11.5"  fill="#1e293b">+ esEmpate(): boolean</text>
+    </g>
+    <!-- Actuacion -->
+    <g id="cls_actuacion">
+      <rect x="1360" y="420" width="350" height="189" rx="6" fill="#ffffff" stroke="#9333ea" stroke-width="1.6" />
+      <path d="M 1360 450 L 1360 426 Q 1360 420 1366 420 L 1704 420 Q 1710 420 1710 426 L 1710 450 Z" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6" />
+      <text x="1535" y="440" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">Actuacion</text>
+      <text x="1370" y="466" font-size="11.5" fill="#1e293b">- jugador: Jugador</text>
+      <text x="1370" y="487" font-size="11.5" fill="#1e293b">- goles: int</text>
+      <text x="1370" y="508" font-size="11.5" fill="#1e293b">- asistencias: int</text>
+      <text x="1370" y="529" font-size="11.5" fill="#1e293b">- amarillas: int</text>
+      <text x="1370" y="550" font-size="11.5" fill="#1e293b">- rojas: int</text>
+      <line x1="1360" y1="561" x2="1710" y2="561" stroke="#9333ea" stroke-width="1" />
+      <text x="1370" y="578" font-size="11.5"  fill="#1e293b">+ Actuacion(j: Jugador, g: int, a: int, ta: int, tr: int)</text>
+      <text x="1370" y="599" font-size="11.5"  fill="#1e293b">+ sumar(otra: Actuacion): void</text>
+    </g>
+    <!-- Posicion -->
+    <g id="enum_posicion">
+      <rect x="1430" y="690" width="200" height="140" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.6" />
+      <path d="M 1430 732 L 1430 696 Q 1430 690 1436 690 L 1624 690 Q 1630 690 1630 696 L 1630 732 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6" />
+      <text x="1530" y="705" text-anchor="middle" font-size="11" fill="#475569">&lt;&lt;enumeration&gt;&gt;</text>
+      <text x="1530" y="723" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">Posicion</text>
+      <text x="1440" y="748" font-size="11.5" fill="#1e293b">PORTERO</text>
+      <text x="1440" y="769" font-size="11.5" fill="#1e293b">DEFENSA</text>
+      <text x="1440" y="790" font-size="11.5" fill="#1e293b">MEDIOCAMPISTA</text>
+      <text x="1440" y="811" font-size="11.5" fill="#1e293b">DELANTERO</text>
+      <line x1="1430" y1="822" x2="1630" y2="822" stroke="#475569" stroke-width="1" />
+    </g>
+    <!-- RondaEliminatoria -->
+    <g id="enum_ronda">
+      <rect x="1030" y="740" width="220" height="140" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.6" />
+      <path d="M 1030 782 L 1030 746 Q 1030 740 1036 740 L 1244 740 Q 1250 740 1250 746 L 1250 782 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6" />
+      <text x="1140" y="755" text-anchor="middle" font-size="11" fill="#475569">&lt;&lt;enumeration&gt;&gt;</text>
+      <text x="1140" y="773" text-anchor="middle" font-size="13.5" font-weight="700"  fill="#0f172a">RondaEliminatoria</text>
+      <text x="1040" y="798" font-size="11.5" fill="#1e293b">OCTAVOS</text>
+      <text x="1040" y="819" font-size="11.5" fill="#1e293b">CUARTOS</text>
+      <text x="1040" y="840" font-size="11.5" fill="#1e293b">SEMIFINAL</text>
+      <text x="1040" y="861" font-size="11.5" fill="#1e293b">FINAL</text>
+      <line x1="1030" y1="872" x2="1250" y2="872" stroke="#475569" stroke-width="1" />
+    </g>
+    </svg>
+  </div>
+</body>
+</html>
