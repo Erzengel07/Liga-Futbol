@@ -1,11 +1,15 @@
 package com.ligabolivar.modelo;
 
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Representa un encuentro disputado entre dos equipos dentro de una fase.
+ * Enfrentamiento entre dos equipos, con marcador, penaltis y actuaciones individuales.
  */
-public class Partido {
+public class Partido implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private Equipo equipoLocal;
     private Equipo equipoVisitante;
@@ -16,5 +20,142 @@ public class Partido {
     private boolean jugado;
     private List<Actuacion> actuaciones;
 
-    // TODO: Constructores, métodos y getters/setters
+    /**
+     * Crea un partido pendiente entre dos equipos distintos.
+     */
+    public Partido(Equipo local, Equipo visitante) {
+        if (local == null || visitante == null) {
+            throw new IllegalArgumentException("Los equipos no pueden ser nulos.");
+        }
+        if (local == visitante) {
+            throw new IllegalArgumentException("Un equipo no puede jugar contra sí mismo.");
+        }
+        this.equipoLocal = local;
+        this.equipoVisitante = visitante;
+        this.actuaciones = new ArrayList<Actuacion>();
+    }
+
+    /**
+     * Registra el marcador y marca el partido como jugado.
+     */
+    public void registrarMarcador(int gl, int gv) {
+        if (gl < 0 || gv < 0) {
+            throw new IllegalArgumentException("Los goles no pueden ser negativos.");
+        }
+        this.golLocal = gl;
+        this.golVisitante = gv;
+        this.jugado = true;
+        if (gl != gv) {
+            this.penaltisLocal = 0;
+            this.penaltisVisitante = 0;
+        }
+    }
+
+    /**
+     * Registra la tanda de penaltis; solo aplica si el partido ya se jugó y quedó empatado.
+     */
+    public void registrarPenaltis(int pl, int pv) {
+        if (!jugado) {
+            throw new IllegalArgumentException("El partido aún no tiene marcador.");
+        }
+        if (!esEmpate()) {
+            throw new IllegalArgumentException("Solo se definen penaltis si el partido terminó empatado.");
+        }
+        if (pl < 0 || pv < 0) {
+            throw new IllegalArgumentException("Los penaltis no pueden ser negativos.");
+        }
+        if (pl == pv) {
+            throw new IllegalArgumentException("La tanda de penaltis debe tener un ganador.");
+        }
+        this.penaltisLocal = pl;
+        this.penaltisVisitante = pv;
+    }
+
+    /**
+     * Agrega una actuación validando que el jugador pertenezca a alguno de los dos equipos.
+     */
+    public void agregarActuacion(Actuacion a) {
+        if (a == null) {
+            throw new IllegalArgumentException("La actuación no puede ser nula.");
+        }
+        Jugador j = a.getJugador();
+        boolean esLocal = equipoLocal.buscarJugador(j.getCedula()) == j;
+        boolean esVisitante = equipoVisitante.buscarJugador(j.getCedula()) == j;
+        if (!esLocal && !esVisitante) {
+            throw new IllegalArgumentException("El jugador no pertenece a ninguno de los equipos del partido.");
+        }
+        actuaciones.add(a);
+    }
+
+    /**
+     * Devuelve el ganador, o null si el partido no se ha jugado o terminó empatado sin penaltis.
+     */
+    public Equipo obtenerGanador() {
+        if (!jugado) {
+            return null;
+        }
+        if (golLocal > golVisitante) {
+            return equipoLocal;
+        }
+        if (golVisitante > golLocal) {
+            return equipoVisitante;
+        }
+        if (penaltisLocal > penaltisVisitante) {
+            return equipoLocal;
+        }
+        if (penaltisVisitante > penaltisLocal) {
+            return equipoVisitante;
+        }
+        return null;
+    }
+
+    /**
+     * Indica si el partido ya se jugó y el marcador es igualado.
+     */
+    public boolean esEmpate() {
+        return jugado && golLocal == golVisitante;
+    }
+
+    public Equipo getEquipoLocal() {
+        return equipoLocal;
+    }
+
+    public Equipo getEquipoVisitante() {
+        return equipoVisitante;
+    }
+
+    public int getGolLocal() {
+        return golLocal;
+    }
+
+    public int getGolVisitante() {
+        return golVisitante;
+    }
+
+    public int getPenaltisLocal() {
+        return penaltisLocal;
+    }
+
+    public int getPenaltisVisitante() {
+        return penaltisVisitante;
+    }
+
+    public boolean isJugado() {
+        return jugado;
+    }
+
+    /**
+     * Devuelve una copia de la lista de actuaciones.
+     */
+    public List<Actuacion> getActuaciones() {
+        return new ArrayList<Actuacion>(actuaciones);
+    }
+
+    @Override
+    public String toString() {
+        if (!jugado) {
+            return equipoLocal.getNombre() + " vs " + equipoVisitante.getNombre() + " (pendiente)";
+        }
+        return equipoLocal.getNombre() + " " + golLocal + " - " + golVisitante + " " + equipoVisitante.getNombre();
+    }
 }
