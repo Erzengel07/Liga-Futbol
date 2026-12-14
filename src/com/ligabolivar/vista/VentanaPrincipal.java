@@ -8,10 +8,13 @@ import com.ligabolivar.modelo.Jugador;
 import com.ligabolivar.modelo.Partido;
 import com.ligabolivar.modelo.Posicion;
 import com.ligabolivar.modelo.Torneo;
+import com.ligabolivar.persistencia.GeneradorPdf;
 import com.ligabolivar.persistencia.GestorArchivos;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.time.LocalDate;
 import javax.swing.BorderFactory;
@@ -35,6 +38,7 @@ public final class VentanaPrincipal extends JFrame {
 
     private Torneo torneo;
     private transient GestorArchivos gestorArchivos;
+    private transient GeneradorPdf generadorPdf;
 
     private final JLabel lblEstado = new JLabel();
     private final PanelEquiposJugadores panelEquipos;
@@ -46,9 +50,16 @@ public final class VentanaPrincipal extends JFrame {
     public VentanaPrincipal() {
         super("Liga de Fútbol de Bolívar - Administración de Torneos");
         this.gestorArchivos = new GestorArchivos(RUTA_DEFECTO);
+        this.generadorPdf = new GeneradorPdf();
         this.torneo = cargarInicialONuevo();
 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                cerrarAplicacion();
+            }
+        });
         setSize(1180, 760);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
@@ -105,7 +116,7 @@ public final class VentanaPrincipal extends JFrame {
         itemDemo.addActionListener(e -> cargarDemo32Equipos());
 
         JMenuItem itemSalir = new JMenuItem("Salir");
-        itemSalir.addActionListener(e -> dispose());
+        itemSalir.addActionListener(e -> cerrarAplicacion());
 
         menuArchivo.add(itemNuevo);
         menuArchivo.add(itemGuardar);
@@ -251,11 +262,29 @@ public final class VentanaPrincipal extends JFrame {
         VistaUtils.mostrarInfo(this, "Cargados 32 equipos en 8 grupos (47 de 48 partidos jugados).");
     }
 
+    private void cerrarAplicacion() {
+        try {
+            gestorArchivos.guardarTorneo(torneo);
+        } catch (Exception ex) {
+            int op = JOptionPane.showConfirmDialog(this,
+                    "No se pudo guardar automáticamente (" + ex.getMessage() + "). ¿Salir sin guardar?",
+                    "Confirmar salida", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (op != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+        dispose();
+    }
+
     public Torneo getTorneo() {
         return torneo;
     }
 
     public GestorArchivos getGestorArchivos() {
         return gestorArchivos;
+    }
+
+    public GeneradorPdf getGeneradorPdf() {
+        return generadorPdf;
     }
 }

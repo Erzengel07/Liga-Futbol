@@ -4,9 +4,11 @@ import java.awt.Component;
 import java.awt.Image;
 import java.io.File;
 import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -51,6 +53,20 @@ final class VistaUtils {
         }
         Image img = base.getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
         return new ImageIcon(img);
+    }
+
+    static String elegirRutaPdf(Component padre, String nombreSugerido) {
+        JFileChooser fc = new JFileChooser();
+        fc.setSelectedFile(new File(nombreSugerido));
+        fc.setFileFilter(new FileNameExtensionFilter("Documentos PDF (*.pdf)", "pdf"));
+        if (fc.showSaveDialog(padre) != JFileChooser.APPROVE_OPTION) {
+            return null;
+        }
+        String ruta = fc.getSelectedFile().getAbsolutePath();
+        if (!ruta.toLowerCase().endsWith(".pdf")) {
+            ruta += ".pdf";
+        }
+        return ruta;
     }
 
     private static final class ModeloSoloLectura extends DefaultTableModel {

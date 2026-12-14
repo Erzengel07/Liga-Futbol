@@ -61,6 +61,9 @@ public final class PanelFaseGrupos extends JPanel {
         JPanel selectorGrupo = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
         selectorGrupo.add(new JLabel("Ver grupo:"));
         selectorGrupo.add(cmbGrupoTabla);
+        JButton btnExportarPdf = new JButton("Exportar Tabla PDF...");
+        btnExportarPdf.addActionListener(e -> exportarTablaGrupoPdf());
+        selectorGrupo.add(btnExportarPdf);
         cmbGrupoTabla.addActionListener(e -> actualizarTablaPosiciones());
         panelDer.add(selectorGrupo, BorderLayout.NORTH);
         panelDer.add(new JScrollPane(tablaPosiciones), BorderLayout.CENTER);
@@ -202,6 +205,24 @@ public final class PanelFaseGrupos extends JPanel {
             VistaUtils.mostrarInfo(this, "Fase de grupos cerrada. Se generaron las llaves de Octavos de Final.");
         } catch (RuntimeException ex) {
             VistaUtils.mostrarError(this, ex.getMessage());
+        }
+    }
+
+    private void exportarTablaGrupoPdf() {
+        Grupo g = (Grupo) cmbGrupoTabla.getSelectedItem();
+        if (g == null) {
+            VistaUtils.mostrarError(this, "Seleccione un grupo para exportar.");
+            return;
+        }
+        String ruta = VistaUtils.elegirRutaPdf(this, "tabla_grupo_" + g.getNombre() + ".pdf");
+        if (ruta == null) {
+            return;
+        }
+        try {
+            ventana.getGeneradorPdf().exportarTablaGrupo(ventana.getTorneo(), g, ruta);
+            VistaUtils.mostrarInfo(this, "Reporte PDF generado en:\n" + ruta);
+        } catch (Exception ex) {
+            VistaUtils.mostrarError(this, "No se pudo generar el PDF: " + ex.getMessage());
         }
     }
 

@@ -47,6 +47,7 @@ public final class PanelEquiposJugadores extends JPanel {
     private final JComboBox<Posicion> cmbPosicion = new JComboBox<Posicion>(Posicion.values());
     private final JTextField txtDorsal = new JTextField(5);
     private final JTextField txtRutaFoto = new JTextField(12);
+    private final JLabel lblPreviewFoto = new JLabel("Sin foto", JLabel.CENTER);
     private final DefaultTableModel modeloJugadores;
     private final JTable tablaJugadores;
 
@@ -176,8 +177,11 @@ public final class PanelEquiposJugadores extends JPanel {
         acciones.add(btnEditarJugador);
         acciones.add(btnLimpiar);
 
-        JPanel norte = new JPanel(new BorderLayout(4, 4));
+        JPanel norte = new JPanel(new BorderLayout(6, 4));
+        lblPreviewFoto.setPreferredSize(new Dimension(72, 72));
+        lblPreviewFoto.setBorder(BorderFactory.createEtchedBorder());
         norte.add(form, BorderLayout.CENTER);
+        norte.add(lblPreviewFoto, BorderLayout.EAST);
         norte.add(acciones, BorderLayout.SOUTH);
 
         panel.add(norte, BorderLayout.NORTH);
@@ -192,6 +196,13 @@ public final class PanelEquiposJugadores extends JPanel {
             try {
                 String rutaRelativa = ventana.getGestorArchivos().copiarImagenLocal(seleccionado, subcarpeta);
                 destino.setText(rutaRelativa);
+                if (destino == txtRutaFoto) {
+                    actualizarPreviewFoto(rutaRelativa);
+                } else if (destino == txtRutaEscudo) {
+                    ImageIcon icono = VistaUtils.cargarIconoEscalado(rutaRelativa, 56, 56);
+                    lblPreviewEscudo.setIcon(icono);
+                    lblPreviewEscudo.setText(icono == null ? "Sin escudo" : "");
+                }
             } catch (Exception ex) {
                 VistaUtils.mostrarError(this, "No se pudo copiar la imagen: " + ex.getMessage());
             }
@@ -294,6 +305,7 @@ public final class PanelEquiposJugadores extends JPanel {
         cmbPosicion.setSelectedItem(j.getPosicion());
         txtDorsal.setText(String.valueOf(j.getNumeroCamiseta()));
         txtRutaFoto.setText(j.getRutaFotografia());
+        actualizarPreviewFoto(j.getRutaFotografia());
     }
 
     private void limpiarFormularioJugador() {
@@ -303,7 +315,14 @@ public final class PanelEquiposJugadores extends JPanel {
         txtFechaNac.setText("2002-01-15");
         txtDorsal.setText("");
         txtRutaFoto.setText("");
+        actualizarPreviewFoto("");
         tablaJugadores.clearSelection();
+    }
+
+    private void actualizarPreviewFoto(String ruta) {
+        ImageIcon foto = VistaUtils.cargarIconoEscalado(ruta, 68, 68);
+        lblPreviewFoto.setIcon(foto);
+        lblPreviewFoto.setText(foto == null ? "Sin foto" : "");
     }
 
     public void refrescar() {

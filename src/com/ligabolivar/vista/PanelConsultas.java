@@ -7,11 +7,13 @@ import com.ligabolivar.modelo.Jugador;
 import com.ligabolivar.modelo.Partido;
 import com.ligabolivar.modelo.Torneo;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.util.List;
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -35,6 +37,8 @@ public final class PanelConsultas extends JPanel {
     private final JComboBox<Equipo> cmbEquipoJug = new JComboBox<Equipo>();
     private final JComboBox<Jugador> cmbJugador = new JComboBox<Jugador>();
     private final JComboBox<Fase> cmbFase = new JComboBox<Fase>();
+    private final JLabel lblFotoFicha = new JLabel("Sin foto", JLabel.CENTER);
+    private final JLabel lblDatosFicha = new JLabel("Seleccione un jugador");
     private final JLabel lblAcumuladoFase = new JLabel("Acumulado en fase: -");
     private final DefaultTableModel modeloPorPartido;
     private final JTable tablaPorPartido;
@@ -103,6 +107,9 @@ public final class PanelConsultas extends JPanel {
         JPanel f3 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 2));
         f3.add(new JLabel("Fase:"));
         f3.add(cmbFase);
+        JButton btnExportarFicha = new JButton("Exportar Ficha PDF...");
+        btnExportarFicha.addActionListener(e -> exportarFichaPdf());
+        f3.add(btnExportarFicha);
 
         lblAcumuladoFase.setFont(lblAcumuladoFase.getFont().deriveFont(Font.BOLD));
         filtros.add(f1);
@@ -110,7 +117,18 @@ public final class PanelConsultas extends JPanel {
         filtros.add(f3);
         filtros.add(lblAcumuladoFase);
 
-        panel.add(filtros, BorderLayout.NORTH);
+        JPanel fichaPanel = new JPanel(new BorderLayout(8, 4));
+        fichaPanel.setBorder(BorderFactory.createEtchedBorder());
+        lblFotoFicha.setPreferredSize(new Dimension(64, 64));
+        lblFotoFicha.setBorder(BorderFactory.createEmptyBorder(2, 4, 2, 4));
+        fichaPanel.add(lblFotoFicha, BorderLayout.WEST);
+        fichaPanel.add(lblDatosFicha, BorderLayout.CENTER);
+
+        JPanel norte = new JPanel(new BorderLayout(4, 6));
+        norte.add(filtros, BorderLayout.NORTH);
+        norte.add(fichaPanel, BorderLayout.CENTER);
+
+        panel.add(norte, BorderLayout.NORTH);
         panel.add(new JScrollPane(tablaPorPartido), BorderLayout.CENTER);
         return panel;
     }
@@ -147,12 +165,23 @@ public final class PanelConsultas extends JPanel {
 
     private void consultarJugador() {
         modeloPorPartido.setRowCount(0);
+        Equipo eq = (Equipo) cmbEquipoJug.getSelectedItem();
         Jugador j = (Jugador) cmbJugador.getSelectedItem();
         Fase faseSel = (Fase) cmbFase.getSelectedItem();
         if (j == null) {
             lblAcumuladoFase.setText("Acumulado en fase: -");
+            lblFotoFicha.setIcon(null);
+            lblFotoFicha.setText("Sin foto");
+            lblDatosFicha.setText("Seleccione un jugador");
             return;
         }
+        ImageIcon foto = VistaUtils.cargarIconoEscalado(j.getRutaFotografia(), 58, 58);
+        lblFotoFicha.setIcon(foto);
+        lblFotoFicha.setText(foto == null ? "Sin foto" : "");
+        lblDatosFicha.setText("<html><b>" + j.getNombre() + "</b> | C.C. " + j.getCedula()
+                + "<br>Equipo: " + (eq != null ? eq.getNombre() : "-")
+                + " | Posición: " + j.getPosicion() + " | Dorsal #" + j.getNumeroCamiseta()
+                + "<br>Nacimiento: " + j.getFechaNacimiento() + "</html>");
         Torneo torneo = ventana.getTorneo();
 
         if (faseSel != null && torneo.getFases().contains(faseSel)) {
@@ -226,6 +255,25 @@ public final class PanelConsultas extends JPanel {
             }
         } catch (RuntimeException ex) {
             VistaUtils.mostrarError(this, ex.getMessage());
+        }
+    }
+
+    private void exportarFichaPdf() {
+        Equipo eq = (Equipo) cmbEquipoJug.getSelectedItem();
+        Jugador j = (Jugador) cmbJugador.getSelectedItem();
+        if (eq == null || j == null) {
+            VistaUtils.mostrarError(this, "Seleccione un equipo y un jugador.");
+            return;
+        }
+        String ruta = VistaUtils.elegirRutaPdf(this, "ficha_" + j.getCedula() + ".pdf");
+        if (ruta == null) {
+            return;
+        }
+        try {
+            ventana.getGeneradorPdf().exportarEstadisticasJugador(ventana.getTorneo(), eq, j, ruta);
+            VistaUtils.mostrarInfo(this, "Ficha técnica PDF generada en:\n" + ruta);
+        } catch (Exception ex) {
+            VistaUtils.mostrarError(this, "No se pudo generar el PDF: " + ex.getMessage());
         }
     }
 
