@@ -1,12 +1,6 @@
 package com.ligabolivar.vista;
 
-import com.ligabolivar.modelo.Actuacion;
-import com.ligabolivar.modelo.Equipo;
-import com.ligabolivar.modelo.FaseGrupos;
-import com.ligabolivar.modelo.Grupo;
-import com.ligabolivar.modelo.Jugador;
-import com.ligabolivar.modelo.Partido;
-import com.ligabolivar.modelo.Posicion;
+import com.ligabolivar.modelo.SimuladorTorneo;
 import com.ligabolivar.modelo.Torneo;
 import com.ligabolivar.persistencia.GeneradorPdf;
 import com.ligabolivar.persistencia.GestorArchivos;
@@ -15,10 +9,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.io.File;
-import java.time.LocalDate;
 import javax.swing.BorderFactory;
-import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
@@ -34,11 +25,12 @@ import javax.swing.JTabbedPane;
 public final class VentanaPrincipal extends JFrame {
 
     private static final long serialVersionUID = 1L;
-    private static final String RUTA_DEFECTO = "data/torneo.dat";
+    private static final String RUTA_DEFECTO = "data/torneo.lfb";
 
     private Torneo torneo;
     private transient GestorArchivos gestorArchivos;
     private transient GeneradorPdf generadorPdf;
+    private transient SimuladorTorneo simulador;
 
     private final JLabel lblEstado = new JLabel();
     private final PanelEquiposJugadores panelEquipos;
@@ -51,6 +43,7 @@ public final class VentanaPrincipal extends JFrame {
         super("Liga de Fútbol de Bolívar - Administración de Torneos");
         this.gestorArchivos = new GestorArchivos(RUTA_DEFECTO);
         this.generadorPdf = new GeneradorPdf();
+        this.simulador = new SimuladorTorneo();
         this.torneo = cargarInicialONuevo();
 
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -109,11 +102,8 @@ public final class VentanaPrincipal extends JFrame {
         JMenuItem itemGuardarComo = new JMenuItem("Guardar Como...");
         itemGuardarComo.addActionListener(e -> guardarTorneoComo());
 
-        JMenuItem itemCargar = new JMenuItem("Cargar Archivo...");
+        JMenuItem itemCargar = new JMenuItem("Cargar Archivo (.lfb)...");
         itemCargar.addActionListener(e -> cargarTorneoDesdeDialogo());
-
-        JMenuItem itemDemo = new JMenuItem("Cargar Torneo de Demostración (32 equipos)");
-        itemDemo.addActionListener(e -> cargarDemo32Equipos());
 
         JMenuItem itemSalir = new JMenuItem("Salir");
         itemSalir.addActionListener(e -> cerrarAplicacion());
@@ -123,10 +113,25 @@ public final class VentanaPrincipal extends JFrame {
         menuArchivo.add(itemGuardarComo);
         menuArchivo.add(itemCargar);
         menuArchivo.addSeparator();
-        menuArchivo.add(itemDemo);
-        menuArchivo.addSeparator();
         menuArchivo.add(itemSalir);
+
+        JMenu menuSimulacion = new JMenu("Simulación");
+        JMenuItem itemCargarBase = new JMenuItem("Cargar 32 Equipos x 11 Jugadores (sin jugar)");
+        itemCargarBase.addActionListener(e -> cargarBase32Equipos());
+
+        JMenuItem itemSimFase = new JMenuItem("Simular Fase Actual");
+        itemSimFase.addActionListener(e -> simularFaseActual());
+
+        JMenuItem itemSimTodo = new JMenuItem("Simular Torneo Completo");
+        itemSimTodo.addActionListener(e -> simularTorneoCompleto());
+
+        menuSimulacion.add(itemCargarBase);
+        menuSimulacion.addSeparator();
+        menuSimulacion.add(itemSimFase);
+        menuSimulacion.add(itemSimTodo);
+
         barra.add(menuArchivo);
+        barra.add(menuSimulacion);
         return barra;
     }
 
@@ -181,85 +186,75 @@ public final class VentanaPrincipal extends JFrame {
     }
 
     private void guardarTorneoComo() {
-        JFileChooser fc = new JFileChooser();
-        if (fc.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-            File f = fc.getSelectedFile();
-            gestorArchivos.setRutaArchivo(f.getAbsolutePath());
-            guardarTorneo();
+        String ruta = VistaUtils.elegirRutaTorneo(this, true, "torneo_bolivar.lfb");
+        if (ruta == null) {
+            return;
         }
+        gestorArchivos.setRutaArchivo(ruta);
+        guardarTorneo();
     }
 
     private void cargarTorneoDesdeDialogo() {
-        JFileChooser fc = new JFileChooser();
-        if (fc.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
-            File f = fc.getSelectedFile();
-            gestorArchivos.setRutaArchivo(f.getAbsolutePath());
-            try {
-                this.torneo = gestorArchivos.cargarTorneo();
-                actualizarVistas();
-                VistaUtils.mostrarInfo(this, "Torneo cargado correctamente.");
-            } catch (Exception ex) {
-                VistaUtils.mostrarError(this, "Error al cargar archivo: " + ex.getMessage());
-            }
+        String ruta = VistaUtils.elegirRutaTorneo(this, false, "");
+        if (ruta == null) {
+            return;
+        }
+        gestorArchivos.setRutaArchivo(ruta);
+        try {
+            this.torneo = gestorArchivos.cargarTorneo();
+            actualizarVistas();
+            VistaUtils.mostrarInfo(this, "Torneo cargado correctamente.");
+        } catch (Exception ex) {
+            VistaUtils.mostrarError(this, "Error al cargar archivo: " + ex.getMessage());
         }
     }
 
-    private void cargarDemo32Equipos() {
-        String[] municipios = {
-                "Cartagena FC", "Turbaco", "Arjona", "Magangué",
-                "El Carmen", "Mompox", "Turbana", "Villanueva",
-                "María La Baja", "San Juan", "Clemencia", "Santa Rosa",
-                "Mahates", "San Jacinto", "Zambrano", "Pinillos",
-                "Achí", "Simití", "Santa Catalina", "Calamar",
-                "Córdoba", "Cicuco", "Talaigua", "San Estanislao",
-                "Soplaviento", "Regidor", "Río Viejo", "Morales",
-                "Arenal", "Cantagallo", "San Pablo", "Montecristo"
-        };
-        String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H"};
-
-        Torneo demo = new Torneo("Copa Bolívar Demostración");
-        FaseGrupos fg = new FaseGrupos("Fase de Grupos");
-        int cedula = 100100;
-
-        for (int gIdx = 0; gIdx < 8; gIdx++) {
-            Grupo grupo = new Grupo(letras[gIdx]);
-            for (int eqIdx = 0; eqIdx < 4; eqIdx++) {
-                String nombreEq = municipios[gIdx * 4 + eqIdx];
-                Equipo eq = new Equipo(nombreEq);
-                eq.agregarJugador(new Jugador("Delantero " + nombreEq, String.valueOf(cedula++),
-                        LocalDate.of(2001, 4, 12), Posicion.DELANTERO, 9));
-                eq.agregarJugador(new Jugador("Volante " + nombreEq, String.valueOf(cedula++),
-                        LocalDate.of(2002, 7, 20), Posicion.MEDIOCAMPISTA, 10));
-                eq.agregarJugador(new Jugador("Portero " + nombreEq, String.valueOf(cedula++),
-                        LocalDate.of(1999, 11, 3), Posicion.PORTERO, 1));
-                demo.registrarEquipo(eq);
-                grupo.agregarEquipo(eq);
-            }
-            fg.agregarGrupo(grupo);
+    private boolean confirmarReemplazoSiHayDatos() {
+        if (torneo.getEquiposRegistrados().isEmpty() && torneo.getFases().isEmpty()) {
+            return true;
         }
+        int op = JOptionPane.showConfirmDialog(this,
+                "Esto reemplazará el torneo actual en pantalla. ¿Deseas continuar?",
+                "Confirmar acción", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        return op == JOptionPane.YES_OPTION;
+    }
 
-        demo.agregarFase(fg);
-        fg.generarFixture();
-
-        // Se juegan 47 de 48 partidos para dejar uno listo para editar o cerrar fase desde la UI
-        int idx = 0;
-        for (Partido p : fg.getPartidos()) {
-            if (idx == fg.getPartidos().size() - 1) {
-                break;
-            }
-            int gl = (idx % 3) + 1;
-            int gv = idx % 2;
-            fg.registrarResultado(p, gl, gv);
-            p.agregarActuacion(new Actuacion(p.getEquipoLocal().getJugadores().get(0), gl, 1, idx % 2, 0));
-            if (gv > 0) {
-                p.agregarActuacion(new Actuacion(p.getEquipoVisitante().getJugadores().get(1), gv, 0, 1, 0));
-            }
-            idx++;
+    private void cargarBase32Equipos() {
+        if (!confirmarReemplazoSiHayDatos()) {
+            return;
         }
-
-        this.torneo = demo;
+        this.torneo = simulador.crearTorneoBase32Equipos("Copa Bolívar");
         actualizarVistas();
-        VistaUtils.mostrarInfo(this, "Cargados 32 equipos en 8 grupos (47 de 48 partidos jugados).");
+        VistaUtils.mostrarInfo(this,
+                "Cargados 32 equipos (11 jugadores cada uno) en 8 grupos con 48 partidos pendientes.");
+    }
+
+    private void simularFaseActual() {
+        try {
+            int jugados = simulador.simularFaseActual(torneo);
+            actualizarVistas();
+            VistaUtils.mostrarInfo(this, "Se simularon " + jugados + " partidos pendientes de la fase actual.");
+        } catch (RuntimeException ex) {
+            VistaUtils.mostrarError(this, ex.getMessage());
+        }
+    }
+
+    private void simularTorneoCompleto() {
+        try {
+            if (!torneo.getFases().isEmpty() && torneo.getCampeon() != null) {
+                if (!confirmarReemplazoSiHayDatos()) {
+                    return;
+                }
+                this.torneo = simulador.simularTorneoCompleto(null);
+            } else {
+                this.torneo = simulador.simularTorneoCompleto(torneo);
+            }
+            actualizarVistas();
+            VistaUtils.mostrarInfo(this, "Torneo simulado por completo. Campeón: "
+                    + torneo.getCampeon().getNombre());
+        } catch (RuntimeException ex) {
+            VistaUtils.mostrarError(this, ex.getMessage());
+        }
     }
 
     private void cerrarAplicacion() {

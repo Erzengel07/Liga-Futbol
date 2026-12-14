@@ -11,7 +11,7 @@ Aplicación de escritorio en Java Swing orientada a objetos para administrar los
 5. Estadísticas individuales (`Actuacion`) por partido y acumuladas por fase: goles, asistencias, tarjetas amarillas y tarjetas rojas.
 6. Consultas disponibles en cualquier momento: goleador del torneo, equipo con mejor diferencia de gol, ficha técnica y estadísticas por jugador (por partido y por fase) e historial de enfrentamientos entre dos equipos.
 7. Exportación a PDF mediante OpenPDF (`lib/openpdf-1.3.43.jar`): reporte de tabla de posiciones de un grupo y reporte de ficha técnica y estadísticas individuales de un jugador (incluyendo fotografía y escudo).
-8. Persistencia en disco mediante serialización binaria en `data/torneo.dat` (`GestorArchivos`), con carga inicial automática y guardado automático al cerrar la ventana.
+8. Persistencia en disco mediante serialización binaria en archivos `.lfb` (`data/torneo.lfb` por defecto en `GestorArchivos`), con carga inicial automática y guardado automático al cerrar la ventana.
 
 ## Arquitectura del código
 
@@ -34,6 +34,7 @@ src/
         │   ├── Posicion.java
         │   ├── RegistroPosicion.java
         │   ├── RondaEliminatoria.java
+        │   ├── SimuladorTorneo.java
         │   └── Torneo.java
         ├── persistencia/
         │   ├── GeneradorPdf.java
@@ -52,9 +53,9 @@ El diagrama de clases UML actualizado está disponible en [diagrama.html](diagra
 
 ### Capas y responsabilidades
 
-- `com.ligabolivar.modelo`: entidades serializables con validaciones defensivas, igualdad lógica (`equals`/`hashCode`), recálculo idempotente de tablas en `Grupo`, sincronización automática de estadísticas entre `Partido` y `Jugador`, polimorfismo en `Fase`, avance automático de llaves en `Torneo` y consultas estadísticas.
-- `com.ligabolivar.persistencia`: `GestorArchivos` realiza guardado atómico y carga de `Torneo` en `data/torneo.dat`, además de copiar imágenes locales de escudos y fotografías a subcarpetas relativas. `GeneradorPdf` construye los reportes PDF de tabla de grupo y ficha técnica del jugador usando OpenPDF.
-- `com.ligabolivar.vista` y `Main`: interfaz gráfica Swing organizada en `VentanaPrincipal` (`JFrame` con guardado automático al salir, menú `Archivo` y `JTabbedPane`) y cinco paneles especializados: registro de equipos/jugadores con vista previa de escudo y foto, grupos/tablas con exportación PDF, partidos/actuaciones, fase eliminatoria con tabla y cuadro visual de llaves, y consultas con ficha técnica y exportación PDF. Incluye `Archivo -> Cargar Torneo de Demostración (32 equipos)` para pruebas inmediatas.
+- `com.ligabolivar.modelo`: entidades serializables con validaciones defensivas, igualdad lógica (`equals`/`hashCode`), recálculo idempotente de tablas en `Grupo`, sincronización automática de estadísticas entre `Partido` y `Jugador`, polimorfismo en `Fase`, avance automático de llaves en `Torneo`, consultas estadísticas y `SimuladorTorneo` (generación de 32 equipos con 11 jugadores por plantilla y simulación parcial o completa del torneo).
+- `com.ligabolivar.persistencia`: `GestorArchivos` realiza guardado atómico y carga de archivos `.lfb` (`data/torneo.lfb` por defecto), además de copiar imágenes locales de escudos y fotografías a subcarpetas relativas. `GeneradorPdf` construye los reportes PDF de tabla de grupo y ficha técnica del jugador usando OpenPDF.
+- `com.ligabolivar.vista` y `Main`: interfaz gráfica Swing organizada en `VentanaPrincipal` (`JFrame` con guardado automático al salir, menús `Archivo` y `Simulación`, y `JTabbedPane`) y cinco paneles especializados: registro de equipos/jugadores con vista previa de escudo y foto, grupos/tablas con exportación PDF, partidos/actuaciones, fase eliminatoria con tabla y cuadro visual de llaves, y consultas con ficha técnica y exportación PDF. Desde el menú `Simulación` permite cargar 32 equipos de 11 jugadores sin jugar, simular la fase actual o simular el torneo completo hasta el campeón.
 
 ## Compilación y ejecución
 

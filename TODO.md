@@ -52,7 +52,7 @@ Este documento registra el cumplimiento de todas las etapas de desarrollo de la 
 
 ## Fase 5: Interfaz gráfica (Java Swing) (completada)
 
-- [x] `VentanaPrincipal.java` y `Main.java`: `JFrame` principal con `JTabbedPane`, menú `Archivo`, autoguardado al salir y modo de demostración con 32 equipos.
+- [x] `VentanaPrincipal.java` y `Main.java`: `JFrame` principal con `JTabbedPane`, menús `Archivo` (extensión `.lfb`) y `Simulación` (`SimuladorTorneo` con 32 equipos de 11 jugadores, simulación de fase actual y simulación completa hasta campeón), más autoguardado al salir.
 - [x] `PanelEquiposJugadores.java`: creación de equipos, registro y edición de jugadores, carga y vista previa de escudos y fotografías.
 - [x] `PanelFaseGrupos.java`: asignación manual o distribución en 8 grupos, generación de fixture, tablas de posiciones, exportación a PDF y cierre de fase hacia octavos.
 - [x] `PanelPartidos.java`: filtrado de partidos, registro de marcadores y gestión de actuaciones individuales por partido.

@@ -69,6 +69,26 @@ final class VistaUtils {
         return ruta;
     }
 
+    static String elegirRutaTorneo(Component padre, boolean guardar, String nombreSugerido) {
+        JFileChooser fc = new JFileChooser();
+        fc.setFileFilter(new FileNameExtensionFilter("Torneos Liga de Bolívar (*.lfb)", "lfb"));
+        if (guardar) {
+            fc.setSelectedFile(new File(nombreSugerido.endsWith(".lfb") ? nombreSugerido : nombreSugerido + ".lfb"));
+            if (fc.showSaveDialog(padre) != JFileChooser.APPROVE_OPTION) {
+                return null;
+            }
+            String ruta = fc.getSelectedFile().getAbsolutePath();
+            if (!ruta.toLowerCase().endsWith(".lfb")) {
+                ruta += ".lfb";
+            }
+            return ruta;
+        }
+        if (fc.showOpenDialog(padre) != JFileChooser.APPROVE_OPTION) {
+            return null;
+        }
+        return fc.getSelectedFile().getAbsolutePath();
+    }
+
     private static final class ModeloSoloLectura extends DefaultTableModel {
         private static final long serialVersionUID = 1L;
 
