@@ -65,6 +65,22 @@ public class Jugador implements Serializable {
         rojasTotales += a.getRojas();
     }
 
+    /**
+     * Revierte de los totales del jugador una actuación previamente acumulada.
+     */
+    public void descontarActuacion(Actuacion a) {
+        if (a == null) {
+            throw new IllegalArgumentException("La actuación no puede ser nula.");
+        }
+        if (!this.equals(a.getJugador())) {
+            throw new IllegalArgumentException("La actuación pertenece a otro jugador.");
+        }
+        golesTotales = Math.max(0, golesTotales - a.getGoles());
+        asistenciasTotales = Math.max(0, asistenciasTotales - a.getAsistencias());
+        amarillasTotales = Math.max(0, amarillasTotales - a.getAmarillas());
+        rojasTotales = Math.max(0, rojasTotales - a.getRojas());
+    }
+
     public String getNombre() {
         return nombre;
     }

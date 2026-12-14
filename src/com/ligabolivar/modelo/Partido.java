@@ -40,11 +40,14 @@ public class Partido implements Serializable {
     }
 
     /**
-     * Registra el marcador y marca el partido como jugado. Reinicia penaltis previos si existían.
+     * Registra el marcador, reinicia penaltis previos y verifica coherencia con actuaciones ya cargadas.
      */
     public void registrarMarcador(int gl, int gv) {
         if (gl < 0 || gv < 0) {
             throw new IllegalArgumentException("Los goles no pueden ser negativos.");
+        }
+        if (sumGolesEquipo(true) > gl || sumGolesEquipo(false) > gv) {
+            throw new IllegalStateException("El marcador nuevo es menor que los goles ya asignados en actuaciones.");
         }
         this.golLocal = gl;
         this.golVisitante = gv;
@@ -105,6 +108,54 @@ public class Partido implements Serializable {
 
         actuaciones.add(a);
         j.acumularActuacion(a);
+    }
+
+    /**
+     * Reemplaza la actuación de un jugador en este partido manteniendo sincronizados sus totales.
+     */
+    public void reemplazarActuacion(Actuacion nueva) {
+        if (nueva == null) {
+            throw new IllegalArgumentException("La actuación no puede ser nula.");
+        }
+        Actuacion previa = buscarActuacion(nueva.getJugador());
+        if (previa == null) {
+            agregarActuacion(nueva);
+            return;
+        }
+        actuaciones.remove(previa);
+        previa.getJugador().descontarActuacion(previa);
+        try {
+            agregarActuacion(nueva);
+        } catch (RuntimeException ex) {
+            actuaciones.add(previa);
+            previa.getJugador().acumularActuacion(previa);
+            throw ex;
+        }
+    }
+
+    /**
+     * Elimina la actuación de un jugador en este partido y revierte sus totales.
+     */
+    public boolean eliminarActuacion(Jugador j) {
+        Actuacion previa = buscarActuacion(j);
+        if (previa == null) {
+            return false;
+        }
+        actuaciones.remove(previa);
+        j.descontarActuacion(previa);
+        return true;
+    }
+
+    private Actuacion buscarActuacion(Jugador j) {
+        if (j == null) {
+            return null;
+        }
+        for (Actuacion a : actuaciones) {
+            if (a.getJugador().equals(j)) {
+                return a;
+            }
+        }
+        return null;
     }
 
     private int sumGolesEquipo(boolean local) {
