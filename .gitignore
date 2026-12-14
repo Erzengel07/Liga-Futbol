@@ -21,3 +21,7 @@ target/
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+# datos
+
+data/
