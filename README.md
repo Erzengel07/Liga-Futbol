@@ -47,7 +47,7 @@ src/
             └── VentanaPrincipal.java
 ```
 
-El diseño completo de clases y relaciones se puede consultar visualmente abriendo `futbol.drawio.html` en cualquier navegador.
+El diseño completo de clases y relaciones se puede consultar visualmente abriendo `diagrama.html` en cualquier navegador.
 
 ### 1. Entidades base implementadas (`com.ligabolivar.modelo`)
 

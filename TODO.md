@@ -5,7 +5,7 @@ Este documento detalla el plan de implementación por etapas para completar la a
 ## Estado completado
 
 - [x] Análisis del enunciado y revisión del modelo orientado a objetos.
-- [x] Corrección y renderizado independiente del diagrama de clases UML en `futbol.drawio.html`.
+- [x] Corrección y renderizado independiente del diagrama de clases UML en `diagrama.html`.
 - [x] Creación de la estructura de paquetes y plantilla base de las 15 clases y enumeraciones en `src/com/ligabolivar/`.
 - [x] Implementación de Fase 1 (entidades base del modelo) y corrección de hallazgos de auditoría con verificación por pruebas de compilación (`-Xlint:all -Werror`) y casos límite.
 
@@ -22,7 +22,8 @@ Este documento detalla el plan de implementación por etapas para completar la a
 
 ### Ajustes pendientes de sincronización con el UML
 
-- [ ] Decidir si `rutaEscudo` (`Equipo`) y `rutaFotografia` (`Jugador`) se mantendrán para la interfaz gráfica; de conservarse, actualizar `futbol.drawio.html` y estandarizar rutas relativas dentro de una carpeta de recursos del proyecto para evitar rutas absolutas locales.
+- [x] Sincronización del diagrama `diagrama.html` con `rutaEscudo`, `rutaFotografia`, `UUID` en `Partido`, `reiniciar()` en `RegistroPosicion`, `generarPartidos()` en `Grupo`, `equals`/`hashCode` y `Serializable`.
+- [ ] Estandarizar rutas relativas dentro de una carpeta de recursos del proyecto para `rutaEscudo` y `rutaFotografia` cuando se implemente la interfaz gráfica.
 
 ---
 
