@@ -33,11 +33,14 @@ public class Actuacion implements Serializable {
     }
 
     /**
-     * Suma sobre esta actuación los valores de otra (útil para acumulados por fase).
+     * Suma sobre esta actuación los valores de otra del mismo jugador (útil para acumulados por fase).
      */
     public void sumar(Actuacion otra) {
         if (otra == null) {
             throw new IllegalArgumentException("La actuación a sumar no puede ser nula.");
+        }
+        if (!this.jugador.equals(otra.jugador)) {
+            throw new IllegalArgumentException("No se pueden sumar actuaciones de jugadores distintos.");
         }
         this.goles += otra.goles;
         this.asistencias += otra.asistencias;

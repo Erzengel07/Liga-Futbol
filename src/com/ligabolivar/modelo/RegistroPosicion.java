@@ -51,6 +51,20 @@ public class RegistroPosicion implements Serializable {
         }
     }
 
+    /**
+     * Reinicia todos los contadores a cero para permitir el recálculo completo de la tabla.
+     */
+    public void reiniciar() {
+        this.puntos = 0;
+        this.partidosJugados = 0;
+        this.victorias = 0;
+        this.empates = 0;
+        this.derrotas = 0;
+        this.golesFavor = 0;
+        this.golesContra = 0;
+        this.diferenciaGol = 0;
+    }
+
     public Equipo getEquipo() {
         return equipo;
     }

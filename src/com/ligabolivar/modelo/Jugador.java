@@ -2,6 +2,7 @@ package com.ligabolivar.modelo;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.Objects;
 
 /**
  * Jugador de un equipo, con sus datos personales y estadísticas acumuladas.
@@ -31,8 +32,8 @@ public class Jugador implements Serializable {
         if (cedula == null || cedula.trim().isEmpty()) {
             throw new IllegalArgumentException("La cédula no puede estar vacía.");
         }
-        if (fechaNacimiento == null) {
-            throw new IllegalArgumentException("La fecha de nacimiento no puede ser nula.");
+        if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de nacimiento no puede ser nula ni futura.");
         }
         if (posicion == null) {
             throw new IllegalArgumentException("La posición no puede ser nula.");
@@ -49,11 +50,14 @@ public class Jugador implements Serializable {
     }
 
     /**
-     * Suma a los totales del jugador lo registrado en una actuación.
+     * Suma a los totales del jugador lo registrado en una actuación propia.
      */
     public void acumularActuacion(Actuacion a) {
         if (a == null) {
             throw new IllegalArgumentException("La actuación no puede ser nula.");
+        }
+        if (!this.equals(a.getJugador())) {
+            throw new IllegalArgumentException("La actuación pertenece a otro jugador.");
         }
         golesTotales += a.getGoles();
         asistenciasTotales += a.getAsistencias();
@@ -65,6 +69,13 @@ public class Jugador implements Serializable {
         return nombre;
     }
 
+    public void setNombre(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío.");
+        }
+        this.nombre = nombre.trim();
+    }
+
     public String getCedula() {
         return cedula;
     }
@@ -73,12 +84,33 @@ public class Jugador implements Serializable {
         return fechaNacimiento;
     }
 
+    public void setFechaNacimiento(LocalDate fechaNacimiento) {
+        if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de nacimiento no puede ser nula ni futura.");
+        }
+        this.fechaNacimiento = fechaNacimiento;
+    }
+
     public Posicion getPosicion() {
         return posicion;
     }
 
+    public void setPosicion(Posicion posicion) {
+        if (posicion == null) {
+            throw new IllegalArgumentException("La posición no puede ser nula.");
+        }
+        this.posicion = posicion;
+    }
+
     public int getNumeroCamiseta() {
         return numeroCamiseta;
+    }
+
+    public void setNumeroCamiseta(int numeroCamiseta) {
+        if (numeroCamiseta <= 0) {
+            throw new IllegalArgumentException("El número de camiseta debe ser positivo.");
+        }
+        this.numeroCamiseta = numeroCamiseta;
     }
 
     public int getGolesTotales() {
@@ -105,11 +137,24 @@ public class Jugador implements Serializable {
      * Asigna la ruta de la fotografía del jugador (cadena vacía si no tiene).
      */
     public void setRutaFotografia(String rutaFotografia) {
-        if (rutaFotografia == null) {
-            this.rutaFotografia = "";
-        } else {
-            this.rutaFotografia = rutaFotografia;
+        this.rutaFotografia = (rutaFotografia == null) ? "" : rutaFotografia.trim();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof Jugador)) {
+            return false;
+        }
+        Jugador otro = (Jugador) obj;
+        return Objects.equals(cedula, otro.cedula);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(cedula);
     }
 
     @Override

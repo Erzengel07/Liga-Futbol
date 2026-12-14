@@ -3,6 +3,8 @@ package com.ligabolivar.modelo;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Enfrentamiento entre dos equipos, con marcador, penaltis y actuaciones individuales.
@@ -11,6 +13,7 @@ public class Partido implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    private final String id;
     private Equipo equipoLocal;
     private Equipo equipoVisitante;
     private int golLocal;
@@ -18,7 +21,7 @@ public class Partido implements Serializable {
     private int penaltisLocal;
     private int penaltisVisitante;
     private boolean jugado;
-    private List<Actuacion> actuaciones;
+    private ArrayList<Actuacion> actuaciones;
 
     /**
      * Crea un partido pendiente entre dos equipos distintos.
@@ -27,16 +30,17 @@ public class Partido implements Serializable {
         if (local == null || visitante == null) {
             throw new IllegalArgumentException("Los equipos no pueden ser nulos.");
         }
-        if (local == visitante) {
+        if (local.equals(visitante)) {
             throw new IllegalArgumentException("Un equipo no puede jugar contra sí mismo.");
         }
+        this.id = UUID.randomUUID().toString();
         this.equipoLocal = local;
         this.equipoVisitante = visitante;
         this.actuaciones = new ArrayList<Actuacion>();
     }
 
     /**
-     * Registra el marcador y marca el partido como jugado.
+     * Registra el marcador y marca el partido como jugado. Reinicia penaltis previos si existían.
      */
     public void registrarMarcador(int gl, int gv) {
         if (gl < 0 || gv < 0) {
@@ -44,11 +48,9 @@ public class Partido implements Serializable {
         }
         this.golLocal = gl;
         this.golVisitante = gv;
+        this.penaltisLocal = 0;
+        this.penaltisVisitante = 0;
         this.jugado = true;
-        if (gl != gv) {
-            this.penaltisLocal = 0;
-            this.penaltisVisitante = 0;
-        }
     }
 
     /**
@@ -56,10 +58,10 @@ public class Partido implements Serializable {
      */
     public void registrarPenaltis(int pl, int pv) {
         if (!jugado) {
-            throw new IllegalArgumentException("El partido aún no tiene marcador.");
+            throw new IllegalStateException("El partido aún no tiene marcador.");
         }
         if (!esEmpate()) {
-            throw new IllegalArgumentException("Solo se definen penaltis si el partido terminó empatado.");
+            throw new IllegalStateException("Solo se definen penaltis si el partido terminó empatado.");
         }
         if (pl < 0 || pv < 0) {
             throw new IllegalArgumentException("Los penaltis no pueden ser negativos.");
@@ -72,19 +74,48 @@ public class Partido implements Serializable {
     }
 
     /**
-     * Agrega una actuación validando que el jugador pertenezca a alguno de los dos equipos.
+     * Agrega una actuación validando estado del partido, pertenencia, límites de tarjetas/goles y acumula en el jugador.
      */
     public void agregarActuacion(Actuacion a) {
         if (a == null) {
             throw new IllegalArgumentException("La actuación no puede ser nula.");
         }
+        if (!jugado) {
+            throw new IllegalStateException("No se pueden registrar actuaciones antes de jugar el partido.");
+        }
         Jugador j = a.getJugador();
-        boolean esLocal = equipoLocal.buscarJugador(j.getCedula()) == j;
-        boolean esVisitante = equipoVisitante.buscarJugador(j.getCedula()) == j;
+        boolean esLocal = equipoLocal.buscarJugador(j.getCedula()) != null;
+        boolean esVisitante = equipoVisitante.buscarJugador(j.getCedula()) != null;
         if (!esLocal && !esVisitante) {
             throw new IllegalArgumentException("El jugador no pertenece a ninguno de los equipos del partido.");
         }
+        for (Actuacion existente : actuaciones) {
+            if (existente.getJugador().equals(j)) {
+                throw new IllegalArgumentException("El jugador ya tiene una actuación registrada en este partido.");
+            }
+        }
+        if (a.getAmarillas() > 2 || a.getRojas() > 1) {
+            throw new IllegalArgumentException("Un jugador no puede exceder 2 amarillas o 1 roja por partido.");
+        }
+        int golesAcumuladosEquipo = sumGolesEquipo(esLocal);
+        int limiteEquipo = esLocal ? golLocal : golVisitante;
+        if (golesAcumuladosEquipo + a.getGoles() > limiteEquipo) {
+            throw new IllegalArgumentException("Los goles de las actuaciones superan el marcador del equipo.");
+        }
+
         actuaciones.add(a);
+        j.acumularActuacion(a);
+    }
+
+    private int sumGolesEquipo(boolean local) {
+        int total = 0;
+        Equipo equipo = local ? equipoLocal : equipoVisitante;
+        for (Actuacion act : actuaciones) {
+            if (equipo.buscarJugador(act.getJugador().getCedula()) != null) {
+                total += act.getGoles();
+            }
+        }
+        return total;
     }
 
     /**
@@ -114,6 +145,10 @@ public class Partido implements Serializable {
      */
     public boolean esEmpate() {
         return jugado && golLocal == golVisitante;
+    }
+
+    public String getId() {
+        return id;
     }
 
     public Equipo getEquipoLocal() {
@@ -152,10 +187,31 @@ public class Partido implements Serializable {
     }
 
     @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Partido)) {
+            return false;
+        }
+        Partido otro = (Partido) obj;
+        return Objects.equals(id, otro.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
     public String toString() {
         if (!jugado) {
             return equipoLocal.getNombre() + " vs " + equipoVisitante.getNombre() + " (pendiente)";
         }
-        return equipoLocal.getNombre() + " " + golLocal + " - " + golVisitante + " " + equipoVisitante.getNombre();
+        String base = equipoLocal.getNombre() + " " + golLocal + " - " + golVisitante + " " + equipoVisitante.getNombre();
+        if (esEmpate() && (penaltisLocal > 0 || penaltisVisitante > 0)) {
+            return base + " (pen. " + penaltisLocal + "-" + penaltisVisitante + ")";
+        }
+        return base;
     }
 }

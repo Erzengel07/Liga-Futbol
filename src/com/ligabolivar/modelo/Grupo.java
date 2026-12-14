@@ -14,8 +14,9 @@ public class Grupo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String nombre;
-    private List<Equipo> equipos;
-    private List<RegistroPosicion> tablaPosiciones;
+    private ArrayList<Equipo> equipos;
+    private ArrayList<RegistroPosicion> tablaPosiciones;
+    private ArrayList<Partido> partidosContabilizados;
 
     /**
      * Crea un grupo vacío.
@@ -27,6 +28,7 @@ public class Grupo implements Serializable {
         this.nombre = nombre.trim();
         this.equipos = new ArrayList<Equipo>();
         this.tablaPosiciones = new ArrayList<RegistroPosicion>();
+        this.partidosContabilizados = new ArrayList<Partido>();
     }
 
     /**
@@ -44,7 +46,7 @@ public class Grupo implements Serializable {
     }
 
     /**
-     * Aplica el resultado de un partido jugado a los registros de ambos equipos.
+     * Aplica el resultado de un partido jugado a la tabla de posiciones sin duplicar partidos ya contabilizados.
      */
     public void actualizarTabla(Partido partido) {
         if (partido == null || !partido.isJugado()) {
@@ -55,24 +57,52 @@ public class Grupo implements Serializable {
         if (local == null || visitante == null) {
             throw new IllegalArgumentException("Los equipos del partido no pertenecen a este grupo.");
         }
-        local.registrarResultado(partido.getGolLocal(), partido.getGolVisitante());
-        visitante.registrarResultado(partido.getGolVisitante(), partido.getGolLocal());
+        if (!partidosContabilizados.contains(partido)) {
+            partidosContabilizados.add(partido);
+        }
+        recalcularTabla();
     }
 
     /**
-     * Ordena la tabla por puntos, diferencia de gol y goles a favor, y devuelve una copia ordenada.
+     * Recalcula toda la tabla desde cero a partir de los partidos contabilizados para evitar dobles conteos.
+     */
+    private void recalcularTabla() {
+        for (RegistroPosicion r : tablaPosiciones) {
+            r.reiniciar();
+        }
+        for (Partido p : partidosContabilizados) {
+            if (!p.isJugado()) {
+                continue;
+            }
+            RegistroPosicion local = buscarRegistro(p.getEquipoLocal());
+            RegistroPosicion visitante = buscarRegistro(p.getEquipoVisitante());
+            if (local != null && visitante != null) {
+                local.registrarResultado(p.getGolLocal(), p.getGolVisitante());
+                visitante.registrarResultado(p.getGolVisitante(), p.getGolLocal());
+            }
+        }
+    }
+
+    /**
+     * Ordena la tabla por puntos, diferencia de gol, goles a favor y nombre, y devuelve una copia ordenada.
      */
     public List<RegistroPosicion> ordenarTabla() {
         Collections.sort(tablaPosiciones, new Comparator<RegistroPosicion>() {
             @Override
             public int compare(RegistroPosicion a, RegistroPosicion b) {
-                if (a.getPuntos() != b.getPuntos()) {
-                    return b.getPuntos() - a.getPuntos();
+                int cmp = Integer.compare(b.getPuntos(), a.getPuntos());
+                if (cmp != 0) {
+                    return cmp;
                 }
-                if (a.getDiferenciaGol() != b.getDiferenciaGol()) {
-                    return b.getDiferenciaGol() - a.getDiferenciaGol();
+                cmp = Integer.compare(b.getDiferenciaGol(), a.getDiferenciaGol());
+                if (cmp != 0) {
+                    return cmp;
                 }
-                return b.getGolesFavor() - a.getGolesFavor();
+                cmp = Integer.compare(b.getGolesFavor(), a.getGolesFavor());
+                if (cmp != 0) {
+                    return cmp;
+                }
+                return a.getEquipo().getNombre().compareToIgnoreCase(b.getEquipo().getNombre());
             }
         });
         return new ArrayList<RegistroPosicion>(tablaPosiciones);
@@ -83,7 +113,7 @@ public class Grupo implements Serializable {
      */
     public List<Equipo> obtenerClasificados() {
         if (equipos.size() < 2) {
-            throw new IllegalArgumentException("El grupo necesita al menos 2 equipos para clasificar.");
+            throw new IllegalStateException("El grupo necesita al menos 2 equipos para clasificar.");
         }
         List<RegistroPosicion> tabla = ordenarTabla();
         List<Equipo> clasificados = new ArrayList<Equipo>();
@@ -107,8 +137,11 @@ public class Grupo implements Serializable {
     }
 
     private RegistroPosicion buscarRegistro(Equipo e) {
+        if (e == null) {
+            return null;
+        }
         for (RegistroPosicion r : tablaPosiciones) {
-            if (r.getEquipo() == e) {
+            if (r.getEquipo().equals(e)) {
                 return r;
             }
         }
