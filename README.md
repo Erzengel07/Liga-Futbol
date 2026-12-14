@@ -1,20 +1,23 @@
 # Sistema de Gestión de Torneos - Liga de Fútbol de Bolívar
 
-Aplicación de escritorio en Java Swing orientada a objetos para administrar los torneos de la Liga de Fútbol de Bolívar con persistencia en archivos.
+Aplicación de escritorio en Java Swing orientada a objetos para administrar los torneos de la Liga de Fútbol de Bolívar, con exportación de reportes en PDF y persistencia en archivos.
 
 ## Problema y reglas implementadas
 
-1. Registro de jugadores (`nombre`, `cédula`, `fechaNacimiento`, `posición`, `númeroCamiseta`, fotografía opcional) y equipos (escudo opcional), con unicidad de cédula en todo el torneo y de dorsal dentro de cada equipo.
-2. Fase inicial en 8 grupos todos contra todos (`FaseGrupos`), donde cada resultado actualiza la tabla de posiciones del grupo y clasifican los 2 primeros equipos de cada grupo (16 equipos en total).
-3. Fase eliminatoria directa (`FaseEliminatoria`) desde octavos de final hasta definir campeón (`OCTAVOS`, `CUARTOS`, `SEMIFINAL`, `FINAL`), con resolución obligatoria por penaltis cuando un cruce termina empatado.
+1. Registro de jugadores (`nombre`, `cédula`, `fechaNacimiento`, `posición`, `númeroCamiseta`, fotografía para ficha técnica) y equipos (escudo), con unicidad de cédula en todo el torneo y de dorsal dentro de cada equipo.
+2. Fase inicial en 8 grupos todos contra todos (`FaseGrupos`), donde cada resultado actualiza automáticamente la tabla de posiciones del grupo (PJ, PG, PE, PP, GF, GC, DG, Pts) y clasifican los 2 primeros equipos de cada grupo (16 equipos en total).
+3. Fase eliminatoria directa (`FaseEliminatoria`) en llaves de octavos, cuartos, semifinal y final (`OCTAVOS`, `CUARTOS`, `SEMIFINAL`, `FINAL`), con cuadro visual conectado entre rondas y resolución por penaltis cuando un cruce termina empatado.
 4. Polimorfismo en `Fase`: `FaseGrupos` y `FaseEliminatoria` implementan `registrarResultado` y `definirClasificados` con reglas propias para cada etapa.
 5. Estadísticas individuales (`Actuacion`) por partido y acumuladas por fase: goles, asistencias, tarjetas amarillas y tarjetas rojas.
-6. Consultas disponibles en cualquier momento: goleador del torneo, equipo con mejor diferencia de gol, estadísticas por jugador (por partido y por fase) e historial de enfrentamientos entre dos equipos.
-7. Persistencia en disco mediante serialización binaria en `data/torneo.dat` (`GestorArchivos`).
+6. Consultas disponibles en cualquier momento: goleador del torneo, equipo con mejor diferencia de gol, ficha técnica y estadísticas por jugador (por partido y por fase) e historial de enfrentamientos entre dos equipos.
+7. Exportación a PDF mediante OpenPDF (`lib/openpdf-1.3.43.jar`): reporte de tabla de posiciones de un grupo y reporte de ficha técnica y estadísticas individuales de un jugador (incluyendo fotografía y escudo).
+8. Persistencia en disco mediante serialización binaria en `data/torneo.dat` (`GestorArchivos`), con carga inicial automática y guardado automático al cerrar la ventana.
 
 ## Arquitectura del código
 
 ```text
+lib/
+└── openpdf-1.3.43.jar
 src/
 └── com/
     └── ligabolivar/
@@ -33,6 +36,7 @@ src/
         │   ├── RondaEliminatoria.java
         │   └── Torneo.java
         ├── persistencia/
+        │   ├── GeneradorPdf.java
         │   └── GestorArchivos.java
         └── vista/
             ├── PanelConsultas.java
@@ -48,25 +52,27 @@ El diagrama de clases UML actualizado está disponible en [diagrama.html](diagra
 
 ### Capas y responsabilidades
 
-- `com.ligabolivar.modelo`: entidades serializables con validaciones defensivas, igualdad lógica (`equals`/`hashCode`), recálculo idempotente de tablas en `Grupo`, sincronización automática de estadísticas entre `Partido` y `Jugador` (incluyendo reemplazo y eliminación de actuaciones), polimorfismo en `Fase`, avance automático de llaves en `Torneo` y consultas estadísticas.
-- `com.ligabolivar.persistencia`: `GestorArchivos` guarda de forma atómica (archivo temporal + reemplazo) y carga objetos `Torneo` con `ObjectOutputStream` / `ObjectInputStream`, además de copiar imágenes locales de escudos y fotografías a subcarpetas relativas junto al archivo de datos.
-- `com.ligabolivar.vista` y `Main`: interfaz gráfica Swing organizada en `VentanaPrincipal` (`JFrame` con menú `Archivo` y `JTabbedPane`) y cinco paneles especializados para equipos/jugadores, grupos/tablas, partidos/actuaciones, fase eliminatoria y consultas. Incluye en `Archivo -> Cargar Torneo de Demostración (32 equipos)` un conjunto de prueba listo para explorar tablas y llaves.
+- `com.ligabolivar.modelo`: entidades serializables con validaciones defensivas, igualdad lógica (`equals`/`hashCode`), recálculo idempotente de tablas en `Grupo`, sincronización automática de estadísticas entre `Partido` y `Jugador`, polimorfismo en `Fase`, avance automático de llaves en `Torneo` y consultas estadísticas.
+- `com.ligabolivar.persistencia`: `GestorArchivos` realiza guardado atómico y carga de `Torneo` en `data/torneo.dat`, además de copiar imágenes locales de escudos y fotografías a subcarpetas relativas. `GeneradorPdf` construye los reportes PDF de tabla de grupo y ficha técnica del jugador usando OpenPDF.
+- `com.ligabolivar.vista` y `Main`: interfaz gráfica Swing organizada en `VentanaPrincipal` (`JFrame` con guardado automático al salir, menú `Archivo` y `JTabbedPane`) y cinco paneles especializados: registro de equipos/jugadores con vista previa de escudo y foto, grupos/tablas con exportación PDF, partidos/actuaciones, fase eliminatoria con tabla y cuadro visual de llaves, y consultas con ficha técnica y exportación PDF. Incluye `Archivo -> Cargar Torneo de Demostración (32 equipos)` para pruebas inmediatas.
 
 ## Compilación y ejecución
+
+El proyecto incluye OpenPDF en `lib/openpdf-1.3.43.jar`, por lo que debe incluirse `lib/*` en el classpath tanto al compilar como al ejecutar.
 
 ### Windows (PowerShell)
 
 ```powershell
 New-Item -ItemType Directory -Force -Path out | Out-Null
 $files = Get-ChildItem -Path src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-javac -encoding UTF-8 -Xlint:all -d out $files
-java -cp out com.ligabolivar.Main
+javac -encoding UTF-8 -Xlint:all -cp "lib/*" -d out $files
+java -cp "out;lib/*" com.ligabolivar.Main
 ```
 
 ### Linux / macOS (Bash)
 
 ```bash
 mkdir -p out
-javac -encoding UTF-8 -Xlint:all -d out $(find src -name "*.java")
-java -cp out com.ligabolivar.Main
+javac -encoding UTF-8 -Xlint:all -cp "lib/*" -d out $(find src -name "*.java")
+java -cp "out:lib/*" com.ligabolivar.Main
 ```

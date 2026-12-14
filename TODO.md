@@ -41,22 +41,23 @@ Este documento registra el cumplimiento de todas las etapas de desarrollo de la 
 
 ---
 
-## Fase 4: Persistencia en archivos (completada)
+## Fase 4: Persistencia en archivos y reportes PDF (completada)
 
 - [x] `GestorArchivos.guardarTorneo(Torneo)` con creación automática de directorios y escritura atómica vía archivo temporal.
 - [x] `GestorArchivos.cargarTorneo()` con validación de archivo existente, tamaño y tipo deserializado.
-- [x] Integración de menú Guardar, Guardar Como y Cargar en `VentanaPrincipal`.
+- [x] Guardado automático al cerrar la aplicación desde `VentanaPrincipal` y menú manual Guardar, Guardar Como y Cargar.
+- [x] `GeneradorPdf` con OpenPDF (`lib/openpdf-1.3.43.jar`) para exportar a PDF la tabla de posiciones de un grupo y la ficha técnica/estadísticas individuales de un jugador.
 
 ---
 
 ## Fase 5: Interfaz gráfica (Java Swing) (completada)
 
-- [x] `VentanaPrincipal.java` y `Main.java`: `JFrame` principal con `JTabbedPane`, menú `Archivo` y modo de demostración con 32 equipos.
-- [x] `PanelEquiposJugadores.java`: creación de equipos, registro y edición de jugadores, carga de escudos y fotografías.
-- [x] `PanelFaseGrupos.java`: asignación manual o distribución en 8 grupos, generación de fixture, tablas de posiciones y cierre de fase hacia octavos.
+- [x] `VentanaPrincipal.java` y `Main.java`: `JFrame` principal con `JTabbedPane`, menú `Archivo`, autoguardado al salir y modo de demostración con 32 equipos.
+- [x] `PanelEquiposJugadores.java`: creación de equipos, registro y edición de jugadores, carga y vista previa de escudos y fotografías.
+- [x] `PanelFaseGrupos.java`: asignación manual o distribución en 8 grupos, generación de fixture, tablas de posiciones, exportación a PDF y cierre de fase hacia octavos.
 - [x] `PanelPartidos.java`: filtrado de partidos, registro de marcadores y gestión de actuaciones individuales por partido.
-- [x] `PanelEliminatoria.java`: llaves por ronda (`OCTAVOS`, `CUARTOS`, `SEMIFINAL`, `FINAL`), diálogo de penaltis ante empates y avance hasta campeón.
-- [x] `PanelConsultas.java`: tarjetas resumen de goleador y mejor diferencia de gol, estadísticas por jugador (partido/fase) e historial entre equipos.
+- [x] `PanelEliminatoria.java`: tabla de llaves y cuadro visual conectado por ronda (`OCTAVOS`, `CUARTOS`, `SEMIFINAL`, `FINAL`), diálogo de penaltis ante empates y avance hasta campeón.
+- [x] `PanelConsultas.java`: tarjetas resumen de goleador y mejor diferencia de gol, ficha técnica visual con foto, estadísticas por jugador (partido/fase), exportación a PDF e historial entre equipos.
 
 ---
 
