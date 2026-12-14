@@ -85,6 +85,9 @@ public class FaseEliminatoria extends Fase {
             throw new IllegalArgumentException("El partido no pertenece a " + nombre + ".");
         }
         p.registrarMarcador(gl, gv);
+        if (ronda == RondaEliminatoria.FINAL) {
+            this.ganador = p.obtenerGanador();
+        }
     }
 
     /**
@@ -95,24 +98,34 @@ public class FaseEliminatoria extends Fase {
             throw new IllegalArgumentException("El partido no pertenece a " + nombre + ".");
         }
         p.registrarPenaltis(pl, pv);
-        return p.obtenerGanador();
+        Equipo vencedor = p.obtenerGanador();
+        if (ronda == RondaEliminatoria.FINAL) {
+            this.ganador = vencedor;
+        }
+        return vencedor;
+    }
+
+    @Override
+    public boolean estaCompleta() {
+        if (!super.estaCompleta()) {
+            return false;
+        }
+        for (Partido p : partidos) {
+            if (p.obtenerGanador() == null) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
     public List<Equipo> definirClasificados() {
-        if (partidos.isEmpty()) {
-            throw new IllegalStateException("No se han generado llaves en " + nombre + ".");
+        if (!estaCompleta()) {
+            throw new IllegalStateException("Hay llaves en " + nombre + " pendientes de resultado o de penaltis.");
         }
         equiposClasificados.clear();
         for (Partido p : partidos) {
-            if (!p.isJugado()) {
-                throw new IllegalStateException("Falta registrar el marcador de " + p + ".");
-            }
-            Equipo vencedor = p.obtenerGanador();
-            if (vencedor == null) {
-                throw new IllegalStateException("El partido " + p + " terminó empatado y requiere penaltis.");
-            }
-            equiposClasificados.add(vencedor);
+            equiposClasificados.add(p.obtenerGanador());
         }
         if (ronda == RondaEliminatoria.FINAL && equiposClasificados.size() == 1) {
             this.ganador = equiposClasificados.get(0);

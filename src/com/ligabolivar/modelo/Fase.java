@@ -57,6 +57,21 @@ public abstract class Fase implements Serializable {
         return acumulado;
     }
 
+    /**
+     * Indica si la fase tiene partidos generados y todos ya cuentan con marcador.
+     */
+    public boolean estaCompleta() {
+        if (partidos.isEmpty()) {
+            return false;
+        }
+        for (Partido p : partidos) {
+            if (!p.isJugado()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public String getNombre() {
         return nombre;
     }

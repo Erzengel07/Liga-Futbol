@@ -73,6 +73,22 @@ public class Torneo implements Serializable {
         return false;
     }
 
+    /**
+     * Busca un equipo inscrito por nombre sin distinguir mayúsculas; devuelve null si no existe.
+     */
+    public Equipo buscarEquipo(String nombre) {
+        if (nombre == null) {
+            return null;
+        }
+        String buscado = nombre.trim();
+        for (Equipo e : equiposRegistrados) {
+            if (e.getNombre().equalsIgnoreCase(buscado)) {
+                return e;
+            }
+        }
+        return null;
+    }
+
     public void agregarFase(Fase f) {
         if (f == null) {
             throw new IllegalArgumentException("La fase no puede ser nula.");
@@ -177,6 +193,29 @@ public class Torneo implements Serializable {
             return candidato.getAsistenciasTotales() > actual.getAsistenciasTotales();
         }
         return candidato.getRojasTotales() < actual.getRojasTotales();
+    }
+
+    /**
+     * Calcula la diferencia de gol de un equipo sumando todos los partidos jugados del torneo.
+     */
+    public int calcularDiferenciaGolEquipo(Equipo e) {
+        if (e == null) {
+            throw new IllegalArgumentException("El equipo no puede ser nulo.");
+        }
+        int diferencia = 0;
+        for (Fase f : fases) {
+            for (Partido p : f.getPartidos()) {
+                if (!p.isJugado()) {
+                    continue;
+                }
+                if (p.getEquipoLocal().equals(e)) {
+                    diferencia += p.getGolLocal() - p.getGolVisitante();
+                } else if (p.getEquipoVisitante().equals(e)) {
+                    diferencia += p.getGolVisitante() - p.getGolLocal();
+                }
+            }
+        }
+        return diferencia;
     }
 
     /**
@@ -292,6 +331,19 @@ public class Torneo implements Serializable {
             }
         }
         return null;
+    }
+
+    /**
+     * Devuelve las rondas eliminatorias del torneo en orden cronológico.
+     */
+    public List<FaseEliminatoria> getFasesEliminatorias() {
+        List<FaseEliminatoria> eliminatorias = new ArrayList<FaseEliminatoria>();
+        for (Fase f : fases) {
+            if (f instanceof FaseEliminatoria) {
+                eliminatorias.add((FaseEliminatoria) f);
+            }
+        }
+        return eliminatorias;
     }
 
     public FaseEliminatoria getFaseEliminatoria(RondaEliminatoria ronda) {

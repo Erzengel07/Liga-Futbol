@@ -28,10 +28,10 @@ public class FaseGrupos extends Fase {
         if (grupos.size() >= CANTIDAD_GRUPOS) {
             throw new IllegalStateException("La fase de grupos admite máximo " + CANTIDAD_GRUPOS + " grupos.");
         }
+        if (buscarGrupoPorNombre(g.getNombre()) != null) {
+            throw new IllegalArgumentException("Ya existe un grupo llamado " + g.getNombre() + ".");
+        }
         for (Grupo existente : grupos) {
-            if (existente.getNombre().equalsIgnoreCase(g.getNombre())) {
-                throw new IllegalArgumentException("Ya existe un grupo llamado " + g.getNombre() + ".");
-            }
             for (Equipo e : g.getEquipos()) {
                 if (existente.getEquipos().contains(e)) {
                     throw new IllegalArgumentException("El equipo " + e.getNombre() + " ya está en otro grupo.");
@@ -78,19 +78,30 @@ public class FaseGrupos extends Fase {
 
     @Override
     public List<Equipo> definirClasificados() {
-        if (grupos.size() != CANTIDAD_GRUPOS || partidos.isEmpty()) {
-            throw new IllegalStateException("La fase de grupos aún no tiene fixture completo.");
-        }
-        for (Partido p : partidos) {
-            if (!p.isJugado()) {
-                throw new IllegalStateException("Aún quedan partidos pendientes por jugar en la fase de grupos.");
-            }
+        if (grupos.size() != CANTIDAD_GRUPOS || !estaCompleta()) {
+            throw new IllegalStateException("Aún quedan partidos pendientes o faltan grupos por completar.");
         }
         equiposClasificados.clear();
         for (Grupo g : grupos) {
             equiposClasificados.addAll(g.obtenerClasificados());
         }
         return getEquiposClasificados();
+    }
+
+    /**
+     * Busca un grupo por su nombre sin distinguir mayúsculas; devuelve null si no existe.
+     */
+    public Grupo buscarGrupoPorNombre(String nombre) {
+        if (nombre == null) {
+            return null;
+        }
+        String buscado = nombre.trim();
+        for (Grupo g : grupos) {
+            if (g.getNombre().equalsIgnoreCase(buscado)) {
+                return g;
+            }
+        }
+        return null;
     }
 
     /**
